@@ -1,0 +1,5 @@
+# DeepSeek-OCR Overview
+- Objective: provide inference pipelines for the DeepSeek OCR vision-language model, supporting both vLLM streaming/batch inference and a Hugging Face transformers entry point.
+- Core stack: Python 3.12, PyTorch 2.6 + CUDA 11.8, vLLM 0.8.5, Hugging Face Transformers 4.46, flash-attn 2.7, Pillow, PyMuPDF (fitz), img2pdf, numpy, einops, easydict/addict.
+- Repo layout: root README/requirements/assets plus `DeepSeek-OCR-master/DeepSeek-OCR-vllm` (vLLM inference code and helpers) and `DeepSeek-OCR-master/DeepSeek-OCR-hf` (simple transformers script). The vLLM package contains `config.py`, the main `deepseek_ocr.py` model wrapper, scripts (`run_dpsk_ocr_image.py`, `run_dpsk_ocr_pdf.py`, `run_dpsk_ocr_eval_batch.py`), and helper modules in `deepencoder/` and `process/`.
+- Models are loaded from Hugging Face (`deepseek-ai/DeepSeek-OCR`) and require GPU acceleration; configuration is driven by constants in `DeepSeek-OCR-vllm/config.py`.

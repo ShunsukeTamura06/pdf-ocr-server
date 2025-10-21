@@ -1,0 +1,5 @@
+# Style and Conventions
+- Python sources follow standard PEP 8 layout with snake_case names; constants live in uppercase inside `config.py` and environment configuration happens at the top of scripts.
+- Core model code (`deepseek_ocr.py`, `process/`) uses type hints and docstrings; utility scripts omit hints but are straightforward. Prefer keeping public APIs typed and add minimally intrusive comments only around non-obvious logic.
+- GPU-related environment variables (`CUDA_VISIBLE_DEVICES`, `VLLM_USE_V1`, optional `TRITON_PTXAS_PATH`) are set near the top of scripts—match this pattern when introducing new entry points.
+- No formatter or linter config is provided; align with default `black`/`ruff` expectations when in doubt and keep imports grouped (stdlib, third-party, local) as in existing files.
